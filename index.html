@@ -52,13 +52,20 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px}form input,form selec
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moje zadania">
+<meta property="og:description" content="Menedżer zadań z terminami, zakładkami i zadaniami cyklicznymi.">
+<meta property="og:url" content="https://agnieszkalenart24.github.io/molje-zadania/">
+<meta property="og:image" content="https://agnieszkalenart24.github.io/molje-zadania/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="theme-color" content="#215b94">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <main>
-<div class="header"><div><h1 id="pageTitle">Moje zadania</h1><p class="sub" id="now"></p></div><div class="header"><button id="install" hidden>Zainstaluj aplikację</button><button class="primary" id="new">+ Dodaj zadanie</button></div></div>
+<div class="header"><div><h1 id="pageTitle">Moje zadania</h1><p class="sub" id="now"></p></div><div class="header"><button id="share">Udostępnij link</button><button id="install" hidden>Zainstaluj aplikację</button><button class="primary" id="new">+ Dodaj zadanie</button></div></div>
 <div class="topics"><nav id="topicTabs" aria-label="Tematy zadań"></nav><button class="topicMenuButton" id="topicMenu" title="Opcje aktywnej zakładki" aria-label="Opcje aktywnej zakładki">⋯</button><button class="topicAction" id="addTopic">+ Nowa zakładka</button></div>
 <div class="summary"><div class="stat"><strong id="openCount">0</strong><span>Do wykonania</span></div><div class="stat"><strong id="lateCount" class="late">0</strong><span>Zaległe</span></div><div class="stat"><strong id="doneCount">0</strong><span>Zakończone</span></div></div>
 <nav class="tabs" aria-label="Widok listy"><button data-view="all" aria-pressed="true">Do wykonania</button><button data-view="today" aria-pressed="false">Na dziś</button><button data-view="week" aria-pressed="false">Najbliższe 7 dni</button><button data-view="late" aria-pressed="false">Zaległe</button><button data-view="done" aria-pressed="false">Zakończone</button></nav>
@@ -324,6 +331,12 @@ setInterval(()=>{const day=iso(new Date());if(day!==displayedDay){displayedDay=d
 <script>
 let installPrompt=null;
 const installButton=document.getElementById('install');
+document.getElementById('share').onclick=async()=>{
+  const url=location.protocol==='https:'&&location.hostname!=='localhost'?location.href.split('#')[0].split('?')[0]:'https://agnieszkalenart24.github.io/molje-zadania/';
+  if(navigator.share){try{await navigator.share({title:'Moje zadania',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);document.getElementById('notice').textContent='Link skopiowany. Wklej go w WhatsApp.'}
+  catch(e){prompt('Skopiuj link i wklej go w WhatsApp:',url)}
+};
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(!standalone && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) installButton.hidden=false;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.hidden=false});
