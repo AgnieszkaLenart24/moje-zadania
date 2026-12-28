@@ -55,8 +55,8 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px}form input,form selec
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moje zadania">
 <meta property="og:description" content="Menedżer zadań z terminami, zakładkami i zadaniami cyklicznymi.">
-<meta property="og:url" content="https://agnieszkalenart24.github.io/molje-zadania/">
-<meta property="og:image" content="https://agnieszkalenart24.github.io/molje-zadania/icon-512.png">
+<meta property="og:url" content="https://agnieszkalenart24.github.io/moje-zadania/">
+<meta property="og:image" content="https://agnieszkalenart24.github.io/moje-zadania/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="theme-color" content="#215b94">
@@ -332,7 +332,7 @@ setInterval(()=>{const day=iso(new Date());if(day!==displayedDay){displayedDay=d
 let installPrompt=null;
 const installButton=document.getElementById('install');
 document.getElementById('share').onclick=async()=>{
-  const url=location.protocol==='https:'&&location.hostname!=='localhost'?location.href.split('#')[0].split('?')[0]:'https://agnieszkalenart24.github.io/molje-zadania/';
+  const url=location.protocol==='https:'&&location.hostname!=='localhost'?location.href.split('#')[0].split('?')[0]:'https://agnieszkalenart24.github.io/moje-zadania/';
   if(navigator.share){try{await navigator.share({title:'Moje zadania',url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);document.getElementById('notice').textContent='Link skopiowany. Wklej go w WhatsApp.'}
   catch(e){prompt('Skopiuj link i wklej go w WhatsApp:',url)}
