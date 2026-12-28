@@ -65,8 +65,9 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px}form input,form selec
 </head>
 <body>
 <main>
-<div class="header"><div><h1 id="pageTitle">Moje zadania</h1><p class="sub" id="now"></p></div><div class="header"><button id="share">Udostępnij link</button><button id="install" hidden>Zainstaluj aplikację</button><button class="primary" id="new">+ Dodaj zadanie</button></div></div>
+<div class="header"><div><h1 id="pageTitle">Moje zadania</h1><p class="sub" id="now"></p></div></div>
 <div class="topics"><nav id="topicTabs" aria-label="Tematy zadań"></nav><button class="topicMenuButton" id="topicMenu" title="Opcje aktywnej zakładki" aria-label="Opcje aktywnej zakładki">⋯</button><button class="topicAction" id="addTopic">+ Nowa zakładka</button></div>
+<div class="header" style="margin-top:12px"><button class="primary" id="new">+ Dodaj zadanie</button><button id="install" hidden>Zainstaluj aplikację</button></div>
 <div class="summary"><div class="stat"><strong id="openCount">0</strong><span>Do wykonania</span></div><div class="stat"><strong id="lateCount" class="late">0</strong><span>Zaległe</span></div><div class="stat"><strong id="doneCount">0</strong><span>Zakończone</span></div></div>
 <nav class="tabs" aria-label="Widok listy"><button data-view="all" aria-pressed="true">Do wykonania</button><button data-view="today" aria-pressed="false">Na dziś</button><button data-view="week" aria-pressed="false">Najbliższe 7 dni</button><button data-view="late" aria-pressed="false">Zaległe</button><button data-view="done" aria-pressed="false">Zakończone</button></nav>
 <label class="archiveOption" id="archiveOption" hidden><input type="checkbox" id="showArchive"> Pokaż też zakończone ponad 14 dni temu</label>
@@ -276,11 +277,9 @@ if(repeatNames[t.repeat])meta.append(document.createTextNode(' · ↻ '+repeatNa
 body.append(el('div','name',t.name),meta);
 body.append(checklist(t));
 const actions=el('div','taskActions'),edit=el('button','edit','Edytuj');edit.onclick=()=>openForm(t);actions.append(edit);
-if(t.done){
 const remove=el('button','deleteDone','Usuń');remove.onclick=()=>{
-if(confirm('Trwale usunąć zakończone zadanie „'+t.name+'”?')){tasks=tasks.filter(x=>x.id!==t.id);save();render()}
+if(confirm('Trwale usunąć zadanie „'+t.name+'”?')){tasks=tasks.filter(x=>x.id!==t.id);save();render()}
 };actions.append(remove);
-}
 row.append(label,body,actions);section.append(row);
 }root.append(section)}
 }
@@ -331,12 +330,6 @@ setInterval(()=>{const day=iso(new Date());if(day!==displayedDay){displayedDay=d
 <script>
 let installPrompt=null;
 const installButton=document.getElementById('install');
-document.getElementById('share').onclick=async()=>{
-  const url=location.protocol==='https:'&&location.hostname!=='localhost'?location.href.split('#')[0].split('?')[0]:'https://agnieszkalenart24.github.io/moje-zadania/';
-  if(navigator.share){try{await navigator.share({title:'Moje zadania',url});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(url);document.getElementById('notice').textContent='Link skopiowany. Wklej go w WhatsApp.'}
-  catch(e){prompt('Skopiuj link i wklej go w WhatsApp:',url)}
-};
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(!standalone && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) installButton.hidden=false;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.hidden=false});
